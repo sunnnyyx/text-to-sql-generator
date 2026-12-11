@@ -25,6 +25,12 @@ Each profile can use its own default role, and its custom database sessions are 
 
 Questions and selected schema metadata are sent to Groq. Sample data is off by default. You can opt in when connecting a database or set `INCLUDE_SAMPLE_ROWS=true` for the default connection. Only limited numeric, date, and boolean values are eligible. Use PostgreSQL column grants for access control and configure `DENIED_COLUMNS` as an additional restriction.
 
+## Deploy
+
+Set `NEXT_PUBLIC_API_URL` on the Next.js host to the public HTTPS URL of the FastAPI backend. Set `CORS_ORIGINS` on the backend to the frontend’s exact origin, and configure an app access token or individual access profiles. The existing stack uses Vercel for Next.js, Render for FastAPI, and Neon for PostgreSQL. The deployment needs its own Groq key, database roles, and allowed connection targets.
+
+The SQL validator checks syntax, scope, and allowed operations. Compare generated answers with the intended business definitions when accuracy matters.
+
 ## Verify
 
 From `backend`, run `venv/bin/python -m pytest`. The tests use a deterministic model fixture and do not call Groq. From `frontend`, run `npm run lint` and `npm run build`.
